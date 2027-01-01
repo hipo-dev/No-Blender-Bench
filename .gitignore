@@ -9,3 +9,11 @@ review/
 *.so
 studio/v13
 studio/v13.cpp
+
+# Never commit fetched Commons media or partial files.
+footage/
+*.webm
+*.ogg
+*.ogv
+*.mpg
+*.part

@@ -60,3 +60,7 @@ The main measurement ledger covers 5,851 playable outputs and 149 failed attempt
 ## Companion tools v1.0.0
 
 The main checkout adds bench.py, GUIDE.md, SOURCES.md and source_index.csv to the frozen core. Run bench.py check to verify the checkout. The source index has 1,000 rows joined by task with sources.csv. Additional tools and the Pulse film link leave v2.0.0 program bytes, videos, measurements, decisions and task IDs unchanged.
+
+## Companion tools v1.1.0
+
+The public checkout and nbb-originals-v1.1.0.zip add originals.csv with 1,000 Commons records, fetch_originals.py, test_originals.py and FOOTAGE.md. The filenames use task IDs E001 through E1000 plus the original extension. The downloader writes media only on the requesting user's machine. No footage, training permission or new annotations are included. The study measurements stay frozen at v2.0.0.

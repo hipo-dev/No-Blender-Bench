@@ -19,6 +19,16 @@ python3 bench.py scores
 
 [Run your own comparison](GUIDE.md) · [Sources and example credits](SOURCES.md) · [Verify the archive](DATA_MANIFEST.md)
 
+## Get the real video originals
+
+[Download the small retrieval kit](https://github.com/hipo-dev/No-Blender-Bench/releases/download/bench-cli-v1.1.0/nbb-originals-v1.1.0.zip) or use this checkout. After reviewing the [source terms](NOTICE.md), run the following with Python 3.11+ and curl.
+
+```sh
+python3 fetch_originals.py footage --all
+```
+
+This downloads 1,000 originals (63.2 GB) directly from Wikimedia Commons and checks each SHA-256. To try one file, replace `--all` with `--task E519`. The optional `--clips` step can rebuild and verify up to 900 five-second inputs. Another 100 require historical processing. [Input verification and limits](FOOTAGE.md) · [File index](originals.csv)
+
 ## Benchmark release v2.0.0
 
 [Quick start with CLI](https://github.com/hipo-dev/No-Blender-Bench/releases/download/v2.0.0/nbb-quickstart-1.0.0.zip) · [Ten Parquet tables](https://github.com/hipo-dev/No-Blender-Bench/releases/download/v2.0.0/nbb-parquet-v2.0.0.zip)

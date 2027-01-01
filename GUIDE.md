@@ -26,6 +26,6 @@ The input folders omit baseline submissions, model judgments and timings. The re
 
 ## Fixed scenes and edits
 
-For S, compare the matched videos or analyze the 100 designs as clusters. The supplied settings and geometry digest cannot reconstruct a scene. Rebuilding from the English description is a different experiment. For E, obtain the source separately under its own terms and verify it before supplying a contact sheet. See [SOURCES.md](SOURCES.md). If the input differs, keep those results outside the original comparison.
+For S, compare the matched videos or analyze the 100 designs as clusters. The supplied settings and geometry digest cannot reconstruct a scene. Rebuilding from the English description is a different experiment. For E, see [the retrieval guide](FOOTAGE.md). Verify a silent experimental input before supplying a contact sheet. See [SOURCES.md](SOURCES.md). If the input differs, keep those results outside the original comparison.
 
 The main benchmark measures a paired workflow. It does not rank an unrelated model against the original agent on a common quality scale. New results should identify the agent, tools, selected tasks, failed attempts, analysis sample, hardware and evaluation protocol.

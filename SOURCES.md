@@ -21,4 +21,4 @@ We retrieved all 1,000 historical page revisions and compared the current Common
 
 [CC0 terms](https://creativecommons.org/publicdomain/zero/1.0/) · [Other license versions and exclusions](NOTICE.md) · [Commons reuse guide](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia)
 
-For an editing replication, start from the pinned revision and check the media version. E001–E100 use 256 × 256 crops of archived inputs. The Git blob identifier describes the processed clip. For E101–E1000, confirm the original hash before extracting the five-second interval at the recorded offset and dimensions. Compare the result with the archived clip hash. A hash mismatch is a new input. Report it separately. Metadata cannot recover every crop, encoder option or missing original.
+See [the retrieval guide](FOOTAGE.md) and [originals.csv](originals.csv) for all 1,000 original hashes and source intervals. The earlier source_index.csv preserves its original empty fields for the first 100. Their original hashes were recovered from the historical production records by Commons page ID. Their processed inputs cannot be regenerated from a time offset alone.
