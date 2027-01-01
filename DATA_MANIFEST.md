@@ -2,6 +2,10 @@
 
 Version **v2.0.0** preserves the three v1.0.0 measurements below. The [project page](https://no-blender-bench.code-vision-model.com/#data) serves the same files. Counts exclude header rows. The measurements and model judgments are frozen. There are no human ratings. Verify the files with `shasum -a 256 -c SHA256SUMS` or `sha256sum -c SHA256SUMS`.
 
+## Paper and Figure 1
+
+The January 1, 2027 preprint tag `nbb-preprint-v1.1.0` includes the anonymous manuscript (`paper/paper.pdf`) and one figure in two formats (`paper/overview.pdf` and `paper/teaser.png`). The mosaic shows frame 61 of each of the 941 playable CodeRender generation videos, plus 59 failure markers. The five enlarged frames are F170, F365, F043, F095 and F039. No measurements or annotations changed.
+
 ## numbers.csv
 
 The key is `(task, route)`. Each of 3,000 task IDs occurs twice. Treat IDs as strings, preserving leading zeroes and suffixes.

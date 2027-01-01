@@ -2,7 +2,11 @@
 
 **Do Coding Agents Need Blender for Video Generation?**
 
-[Paper (PDF)](https://no-blender-bench.code-vision-model.com/paper.pdf) · [Watch the film](https://no-blender-bench.code-vision-model.com/film-hybrid-02.mp4) · [Compare videos](https://no-blender-bench.code-vision-model.com/) · [Data dictionary](DATA_MANIFEST.md)
+[Paper (PDF)](https://no-blender-bench.code-vision-model.com/paper.pdf?v=49) · [Watch the film](https://no-blender-bench.code-vision-model.com/film-hybrid-02.mp4) · [Compare videos](https://no-blender-bench.code-vision-model.com/) · [Data dictionary](DATA_MANIFEST.md)
+
+[![Video Generation without Blender. CodeRender averaged 94.8 seconds and Blender Cycles averaged 277.8 seconds on 902 matched prompts.](paper/teaser.png)](paper/overview.pdf)
+
+CodeRender produced playable videos for **941/1,000 prompts**. Blender Cycles succeeded on 957. Each tile shows a CodeRender frame or a failed attempt (×). We enlarged five examples after generation. [Full-size figure](paper/overview.pdf) · [Preprint in this repository](paper/paper.pdf)
 
 How much time does a coding agent save by working without Blender? On 902 prompts where both programs produced playable videos, Blender Cycles took **20.06×** as long to execute. Including the time the agent spent writing each program reduced the ratio to **2.93×**. For edits to real footage, the mean difference was less than a second.
 
