@@ -64,3 +64,7 @@ The main checkout adds bench.py, GUIDE.md, SOURCES.md and source_index.csv to th
 ## Companion tools v1.1.0
 
 The public checkout and nbb-originals-v1.1.0.zip add originals.csv with 1,000 Commons records, fetch_originals.py, test_originals.py and FOOTAGE.md. The filenames use task IDs E001 through E1000 plus the original extension. The downloader writes media only on the requesting user's machine. No footage, training permission or new annotations are included. The study measurements stay frozen at v2.0.0.
+
+## Companion tools v1.2.0
+
+The repository and quickstart archive include 100 reference modules named recipes256/E001.py through E100.py, their shared decoder, master encoder and recipes.json. The latter maps task IDs to original hashes, historical rank, keyframe position and master SHA-256. The remaining 900 use the scale384 recipe in fetch_originals.py. The controller reproduce.py can replay 2,000 archived editing programs. Local files use task IDs under originals, inputs or replication. Each replay has a fresh folder with attempts.csv and task-route.mp4 names. Replication outputs have no new annotations. No study results, licenses or judgments changed.

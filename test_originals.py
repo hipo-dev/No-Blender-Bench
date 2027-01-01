@@ -2,6 +2,7 @@
 import contextlib
 import hashlib
 import io
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -47,6 +48,25 @@ class TestSources(unittest.TestCase):
             self.assertEqual(call.call_count, 1)
         self.assertFalse(part.exists())
 
+    def test_all_recipes(self):
+        base = fo.ROOT / "recipes256"
+        recipes = json.loads((base / "recipes.json").read_text())
+        self.assertEqual(len(recipes), 100)
+        for r in fo.manifest()[:100]:
+            k = r["task"]
+            self.assertEqual(recipes[k]["sha256"], r["original_sha256"])
+            self.assertRegex(recipes[k]["master"], r"^[0-9a-f]{64}$")
+            self.assertTrue(0 < recipes[k]["onset"] < 120)
+            compile((base / (k + ".py")).read_bytes(), k, "exec")
+
+    def test_legacy_verified_rebuild(self):
+        def rebuild(cmd, **kw):
+            Path(cmd[-2]).write_bytes(b"test\n")
+        r = dict(self.record, git_blob="9daeafb9864cf43055ae93beb0afd6c7d144bfa4")
+        with patch.object(fo.subprocess, "run", side_effect=rebuild):
+            self.assertEqual(fo.clip(r, self.path, self.cache, "")[0], "verified")
+        self.assertEqual((self.cache / "E001.mp4").read_bytes(), b"test\n")
+
     def test_bad_original(self):
         with patch.object(fo.time, "sleep"), patch.object(fo, "transfer",
                 side_effect=lambda r, path: path.write_bytes(b"!" * len(self.data))):
@@ -60,7 +80,15 @@ class TestSources(unittest.TestCase):
                 fo.transfer(self.record, self.path)
 
     def test_legacy_clip(self):
-        self.assertEqual(fo.clip(self.record, self.path, self.cache, "")[0], "requires-legacy-input")
+        def rebuild(cmd, **kw):
+            self.assertIn("-I", cmd)
+            self.assertEqual(cmd[-4], "E001")
+            self.assertEqual(cmd[-1], "ffmpeg")
+            Path(cmd[-2]).write_bytes(b"wrong")
+
+        with patch.object(fo.subprocess, "run", side_effect=rebuild):
+            self.assertEqual(fo.clip(self.record, self.path, self.cache, "")[0], "hash-mismatch")
+        self.assertFalse((self.cache / "E001.mp4").exists())
         p = self.cache / "E001.mp4"
         p.write_bytes(b"test\n")
         r = dict(self.record, git_blob="9daeafb9864cf43055ae93beb0afd6c7d144bfa4")

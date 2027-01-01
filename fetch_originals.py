@@ -3,6 +3,7 @@ import argparse
 import csv
 import hashlib
 from pathlib import Path
+import os
 import re
 import shutil
 import subprocess
@@ -116,29 +117,59 @@ def match_clip(path, r):
     return h.hexdigest() == r["git_blob"]
 
 
-def clip(r, src, dest, ffmpeg):
+def clip(r, src, dest, ffmpeg, preview_ffmpeg="ffmpeg", fresh=False):
+    fresh = fresh and r["recipe"] == "scale384"
+    if fresh:
+        dest = dest.parent / "replication"
+        dest.mkdir(exist_ok=True)
     path = dest / (r["task"] + ".mp4")
     if path.is_symlink():
         raise ValueError("Refusing symlink in input cache")
-    if path.exists():
+    if path.exists() and not fresh:
         if not match_clip(path, r):
             raise ValueError(f"Input mismatch at {path}. Existing file kept.")
         return "verified", sha(path)
-    if r["recipe"] == "legacy":
-        return "requires-legacy-input", ""
     with tempfile.TemporaryDirectory(dir=dest) as td:
         tmp = Path(td) / "candidate.mp4"
-        subprocess.run([ffmpeg, "-loglevel", "error", "-nostdin", "-protocol_whitelist", "file",
-                        "-threads", "2", "-ss", r["start_s"], "-i", str(src),
-                        "-map", "0:v:0", "-an", "-sn", "-dn", "-frames:v", "120",
-                        "-vf", "fps=24,scale=384:384:force_original_aspect_ratio=decrease:"
-                        "force_divisible_by=2:flags=fast_bilinear,setsar=1",
-                        "-threads", "2", "-c:v", "libx264", "-preset", "veryfast",
-                        "-pix_fmt", "yuv420p", "-crf", "20", "-maxrate", "900k",
-                        "-bufsize", "900k", "-movflags", "faststart", str(tmp)],
-                       timeout=300, check=True)
+        if r["recipe"] == "legacy":
+            env = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1")
+            subprocess.run([sys.executable, "-I", "-B", str(ROOT / "recipes256/rebuild.py"),
+                            r["task"], str(src), str(tmp), preview_ffmpeg],
+                           env=env, timeout=1800, check=True)
+        else:
+            subprocess.run([ffmpeg, "-loglevel", "error", "-nostdin", "-protocol_whitelist", "file",
+                            "-threads", "2", "-ss", r["start_s"], "-i", str(src),
+                            "-map", "0:v:0", "-an", "-sn", "-dn", "-frames:v", "120",
+                            "-vf", "fps=24,scale=384:384:force_original_aspect_ratio=decrease:"
+                            "force_divisible_by=2:flags=fast_bilinear,setsar=1",
+                            "-threads", "1" if fresh else "2", "-c:v", "libx264", "-preset", "veryfast",
+                            "-pix_fmt", "yuv420p", "-crf", "20", "-maxrate", "900k",
+                            "-bufsize", "900k", "-movflags", "faststart", str(tmp)],
+                           timeout=300, check=True)
         got = sha(tmp)
-        if got != r["clip_sha256"]:
+        if fresh:
+            # A second encode must reproduce an existing replication cache entry.
+            import cv2
+            v = cv2.VideoCapture(str(tmp))
+            try:
+                expected = (int(r["height"]), int(r["width"]), 3)
+                if abs(v.get(cv2.CAP_PROP_FPS) - 24) > 0.001:
+                    raise ValueError("Unexpected frame rate")
+                for index in range(120):
+                    ok, frame = v.read()
+                    if not ok or frame.shape != expected:
+                        raise ValueError(f"Unexpected frame at {index}")
+                if v.read()[0]:
+                    raise ValueError("Extra frames")
+            finally:
+                v.release()
+            if path.exists():
+                if sha(path) != got:
+                    raise ValueError("Replication cache mismatch. Existing file kept.")
+            else:
+                tmp.rename(path)
+            return "new-encode", got
+        if not match_clip(tmp, r):
             return "hash-mismatch", got
         if path.exists():
             raise FileExistsError(path)
@@ -155,10 +186,15 @@ def main():
     p.add_argument("--dry-run", action="store_true", help="Check metadata only")
     p.add_argument("--offline", action="store_true", help="Never contact Commons")
     p.add_argument("--clips", action="store_true", help="Also check or rebuild experimental inputs")
-    p.add_argument("--ffmpeg", default="ffmpeg", help="Path to FFmpeg with libx264")
+    p.add_argument("--new-encode", action="store_true",
+                   help="Separate single-thread replication for E101 onward, never historical")
+    p.add_argument("--ffmpeg", help="FFmpeg for E101 onward (defaults to imageio-ffmpeg, then system)")
+    p.add_argument("--preview-ffmpeg", default="ffmpeg", help="FFmpeg 6.1.1 for E001 to E100")
     p.add_argument("--clip-attempts", type=int, default=3, metavar="N",
                    help="Up to N identical encodes for a missing input (default 3)")
     args = p.parse_args()
+    if args.new_encode and not args.clips:
+        p.error("--new-encode requires --clips")
     if args.clip_attempts < 1:
         p.error("--clip-attempts must be positive")
     records = {r["task"]: r for r in manifest()}
@@ -173,6 +209,12 @@ def main():
         p.error("Python 3.11 or later is required.")
     if not args.offline and not shutil.which("curl"):
         p.error("Install curl first.")
+    if args.clips and not args.ffmpeg:
+        try:
+            import imageio_ffmpeg
+            args.ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+        except ImportError:
+            args.ffmpeg = "ffmpeg"
     if args.clips and any(records[t]["recipe"] == "scale384" for t in ids) and not shutil.which(args.ffmpeg):
         p.error("Install FFmpeg or omit --clips.")
     folder = args.directory.resolve() / "originals"
@@ -180,7 +222,7 @@ def main():
     dest = args.directory.resolve() / "inputs"
     if args.clips:
         dest.mkdir(exist_ok=True)
-    good = inputs = 0
+    good = inputs = fresh = 0
     with tempfile.NamedTemporaryFile("w", encoding="utf-8", newline="", dir=args.directory,
                                      prefix="report-", suffix=".csv", delete=False) as f:
         print(f"Report: {f.name}", flush=True)
@@ -198,9 +240,10 @@ def main():
                     result["input"] = "error"
                     for attempt in range(1, args.clip_attempts + 1):
                         result["clip_checks"] = attempt
-                        result["input"], result["clip_sha256"] = clip(r, path, dest, args.ffmpeg)
+                        result["input"], result["clip_sha256"] = clip(r, path, dest, args.ffmpeg, args.preview_ffmpeg, args.new_encode)
                         if result["input"] != "hash-mismatch":
                             break
+                    fresh += int(result["input"] == "new-encode")
                     inputs += int(result["input"] == "verified")
             except (RuntimeError, ValueError, OSError, subprocess.SubprocessError) as exc:
                 result["detail"] = str(exc)
@@ -213,7 +256,9 @@ def main():
     print(f"Verified originals {good}/{len(ids)}")
     if args.clips:
         print(f"Verified experiment inputs {inputs}/{len(ids)}")
-    return 1 if good != len(ids) else 2 if args.clips and inputs != len(ids) else 0
+    if args.new_encode:
+        print(f"New encodes (not historical inputs): {fresh}")
+    return 1 if good != len(ids) else 2 if args.clips and inputs + fresh != len(ids) else 0
 
 
 if __name__ == "__main__":

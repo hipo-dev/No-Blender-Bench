@@ -19,19 +19,24 @@ python3 bench.py scores
 
 [Run your own comparison](GUIDE.md) · [Sources and example credits](SOURCES.md) · [Verify the archive](DATA_MANIFEST.md)
 
-## Get the real video originals
+## Reproduce the 1,000 editing tasks
 
-[Download the small retrieval kit](https://github.com/hipo-dev/No-Blender-Bench/releases/download/bench-cli-v1.1.0/nbb-originals-v1.1.0.zip) or use this checkout. After reviewing the [source terms](NOTICE.md), run the following with Python 3.11+ and curl.
+[Download the replay kit](https://github.com/hipo-dev/No-Blender-Bench/releases/download/bench-cli-v1.2.0/nbb-quickstart-1.2.0.zip) · [Instructions and validation](FOOTAGE.md) · [Original file index](originals.csv)
+
+Review [source terms](NOTICE.md) and the archived programs first. On a Linux x86-64 host with Docker and Python 3.11+, try two examples or run the full comparison.
 
 ```sh
-python3 fetch_originals.py footage --all
+python3 reproduce.py footage --task E001 E519 --replay
+python3 reproduce.py footage --all --new-encode --replay
 ```
 
-This downloads 1,000 originals (63.2 GB) directly from Wikimedia Commons and checks each SHA-256. To try one file, replace `--all` with `--task E519`. The optional `--clips` step can rebuild and verify up to 900 five-second inputs. Another 100 require historical processing. [Input verification and limits](FOOTAGE.md) · [File index](originals.csv)
+The second command fetches 1,000 originals from Wikimedia Commons and replays both archived programs per task offline. E001–E100 use the exact historical inputs. For E101–E1000, `--new-encode` creates a separate single-thread replication with the same source windows. Omit that flag for strict historical checks. The original two-thread encoder can produce different bytes and strict mode stops before replay if any file differs. These runs measure local execution. They cannot recreate the original model calls, costs, timings or judgments.
+
+For source downloads alone, use `python3 fetch_originals.py footage --all` with curl. Allow 63.2 GB for originals and additional space for outputs.
 
 ## Benchmark release v2.0.0
 
-[Quick start with CLI](https://github.com/hipo-dev/No-Blender-Bench/releases/download/v2.0.0/nbb-quickstart-1.0.0.zip) · [Ten Parquet tables](https://github.com/hipo-dev/No-Blender-Bench/releases/download/v2.0.0/nbb-parquet-v2.0.0.zip)
+[Quick start with CLI](https://github.com/hipo-dev/No-Blender-Bench/releases/download/bench-cli-v1.2.0/nbb-quickstart-1.2.0.zip) · [Ten Parquet tables](https://github.com/hipo-dev/No-Blender-Bench/releases/download/v2.0.0/nbb-parquet-v2.0.0.zip)
 
 To use Hugging Face Datasets locally, extract the Parquet archive, install `datasets` and run this inside the extracted folder.
 
