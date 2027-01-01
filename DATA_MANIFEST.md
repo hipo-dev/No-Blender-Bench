@@ -1,6 +1,6 @@
 # Data dictionary
 
-Version **v1.0.0** contains three UTF-8 CSV files in the repository root. The [project page](https://no-blender-bench.code-vision-model.com/#data) serves the same files. Counts exclude header rows. The measurements and model judgments are frozen. There are no human ratings. Verify the files with `shasum -a 256 -c SHA256SUMS` or `sha256sum -c SHA256SUMS`.
+Version **v2.0.0** preserves the three v1.0.0 measurements below. The [project page](https://no-blender-bench.code-vision-model.com/#data) serves the same files. Counts exclude header rows. The measurements and model judgments are frozen. There are no human ratings. Verify the files with `shasum -a 256 -c SHA256SUMS` or `sha256sum -c SHA256SUMS`.
 
 ## numbers.csv
 
@@ -36,3 +36,23 @@ Each `astra` and `gemini` cell gives two decisions. Code appeared first in the f
 | B | Blender | 0 |
 
 Average the two scores within a pair before averaging over pairs for the chosen axis. For example, XB and TT both score 0.5, but only XB flips. Agreement compares the judges' letters for the same presentation, counting identical ties. Both judges saw 20 sampled frames per output in each order. These comparisons cannot measure human preference or resolve every temporal artifact.
+
+## Benchmark materials · v2.0.0
+
+The root contains the core package. Release assets contain the video ZIPs. Every CSV has a header. Join task records by the full ID including any condition suffix. Keep failures in the attempt table. No new annotations were collected for this release.
+
+| File | Contents |
+|---|---|
+| tasks.csv | 3,000 main conditions. F has 1,000 text prompts. E includes 100 initial tasks and 50 requests applied to 18 sources each. S has 100 designs and 10 configurations per design. Category is supplied where recorded. |
+| sources.csv | 1,000 E records. The revision points to the archived Commons description. Credit and terms are recorded provenance. For E001–E100 the original clip reference is a Git blob ID. E101–E1000 record start seconds and cached clip SHA-256. Width and height describe the input to the program. Blank fields are unavailable. |
+| instructions.json | Nested by track and route. Append the exact user prompt without a separator to obtain the submitted text. Editing also required a source contact sheet, omitted here. |
+| programs.csv, programs.zip | 4,000 original Python submissions named TASK-ROUTE.py. Two for each F and E task. Includes exact text-prompt and source hashes. parses reports Python 3.12 syntax parsing only. Eight programs failed this check. |
+| tokens.csv | 2,000 F rows with input, cached input and output counts. The cached count is included in total input. |
+| archives.csv, videos.csv | 20 ZIP archives, 3,898 MP4 members. Join file to archive. File names are case-sensitive. S route names S22 and Cycles map to lowercase suffixes. All outputs have 120 frames at 24 fps. F uses 1024 × 1024 and S uses 512 × 512. |
+| reference.json, strata.json | Published model-comparison summary statistics and sampling counts by generation and editing stratum. Each count pair gives eligible and sampled cases. |
+| studio/, examples/ | Trace source, two archived F005 programs, the Cycles host and an editing host. |
+| judge.txt, frames.py | Frame-sheet prompt and two-order preparation and scoring tools. |
+
+For S, yaw and light are rotation parameters in degrees. Span multiplies the camera span. Seed is the recorded scene seed. geometry_sha256 identifies the ordered frame manifest for the final measured pair. These settings require the original geometry to render. The S renderer and full scene assets are excluded. The transfer set has only evaluation records in this release.
+
+The main measurement ledger covers 5,851 playable outputs and 149 failed attempts. All delivered F and S videos are included. None of the 1,953 delivered E videos or their input footage is distributed here. The fixed-scene sample contains repeated measurements on the same designs. Cluster by design for uncertainty estimates.

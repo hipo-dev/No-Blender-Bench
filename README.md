@@ -6,6 +6,38 @@
 
 How much time does a coding agent save by working without Blender? On 902 prompts where both programs produced playable videos, Blender Cycles took **20.06×** as long to execute. Including the time the agent spent writing each program reduced the ratio to **2.93×**. For edits to real footage, the mean difference was less than a second.
 
+## Benchmark release v2.0.0
+
+[Download the core package](https://github.com/hipo-dev/no-blender-bench-data/releases/download/v2.0.0/nbb-core-v2.0.0.zip) · [Video archives](https://github.com/hipo-dev/no-blender-bench-data/releases/tag/v2.0.0) · [Evaluation protocol](PROTOCOL.md) · [Rights and exclusions](NOTICE.md)
+
+| Track | Conditions | Released material |
+|---|---:|---|
+| F · Text generation | 1,000 | Briefs, instructions, 2,000 submissions, Trace implementation and 1,898 videos |
+| S · Fixed scenes | 1,000 | 100 designs × 10 settings, geometry digests and 2,000 videos |
+| E · Footage editing | 1,000 | Source references, edit requests, instructions and 2,000 submissions. No footage or edited clips |
+
+The 3,000 rows in [tasks.csv](tasks.csv) describe conditions. Both workflows delivered on 2,856 of them. The 100 extra test designs in the measurement tables are separate. The 4,000 [programs](programs.zip) include failed attempts. Treat generated code as untrusted. See [the isolated demo](DEMO.md) before executing any example.
+
+### Start with one pair
+
+After extracting the core ZIP, run these commands from its root with Python 3.11 or later. The checks and statistics use only the standard library.
+
+```sh
+python3 verify.py
+python3 evaluate.py
+python3 statistics_check.py
+```
+
+The videos are separate release assets, totaling 6.83 GB. To watch the steam train pair, download just the first generation shard. The [video index](videos.csv) maps every output to its archive and SHA-256.
+
+```sh
+curl -fL -o F-01.zip https://github.com/hipo-dev/no-blender-bench-data/releases/download/v2.0.0/F-01.zip
+python3 verify.py F-01.zip
+unzip F-01.zip 'F043-*.mp4'
+```
+
+For all 20 shards, run `python3 download.py videos`. Use the [archive manifest](archives.csv) to check file sizes and hashes. The repository itself stays small. The two generation videos for a prompt were made independently. Use S for a matched scene comparison.
+
 ## What the measurements cover
 
 Both workflows use code. **Code** is the workflow that runs without Blender. The two programs can choose different geometry and motion for a text prompt. Only the fixed-scene experiment holds those inputs constant.
@@ -61,4 +93,6 @@ print(f'Estimated saving per playable file: {1 - cost("v16") / cost("blender"):.
 
 Astra wrote both generation programs and also served as one judge. Gemini reviewed the same anonymized frame sheets. On 150 text prompts the Code scores for intended use were 69.7% with Astra and 54.0% with Gemini. Ties receive half credit. These scores describe model choices. Human preferences and visual equivalence remain untested.
 
-This data release contains the three tables, documentation and [checksums](SHA256SUMS). It excludes videos, source footage, renderer code, prompts and private logs. The tables support reanalysis of recorded outcomes. They cannot regenerate the videos. No additional license is granted with this release.
+## Version history
+
+v2.0.0 adds the condition index, synthetic videos, source references, programs, implementation and evaluation tools. [v1.0.0](https://github.com/hipo-dev/no-blender-bench-data/releases/tag/v1.0.0) remains available. Its three result tables are byte-identical. No new license is granted.

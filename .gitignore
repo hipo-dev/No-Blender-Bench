@@ -1,0 +1,11 @@
+__pycache__/
+.venv/
+preview/
+cycles-preview/
+videos/
+review/
+[FS]-??.zip
+*.mp4
+*.so
+studio/v13
+studio/v13.cpp

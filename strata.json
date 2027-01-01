@@ -1,0 +1,82 @@
+{
+ "E-base-effects": [
+  20,
+  2
+ ],
+ "E-base-geometry": [
+  20,
+  2
+ ],
+ "E-base-insert": [
+  20,
+  2
+ ],
+ "E-base-light_material": [
+  19,
+  2
+ ],
+ "E-base-remove": [
+  20,
+  2
+ ],
+ "E-new-effects": [
+  177,
+  18
+ ],
+ "E-new-geometry": [
+  168,
+  18
+ ],
+ "E-new-insert": [
+  163,
+  18
+ ],
+ "E-new-light_material": [
+  173,
+  18
+ ],
+ "E-new-remove": [
+  174,
+  18
+ ],
+ "F-base-agents_life": [
+  19,
+  3
+ ],
+ "F-base-flexible": [
+  19,
+  3
+ ],
+ "F-base-light_material": [
+  19,
+  3
+ ],
+ "F-base-matter": [
+  18,
+  3
+ ],
+ "F-base-mechanics": [
+  18,
+  3
+ ],
+ "F-new-agents_life": [
+  163,
+  27
+ ],
+ "F-new-flexible": [
+  158,
+  27
+ ],
+ "F-new-light_material": [
+  164,
+  27
+ ],
+ "F-new-matter": [
+  156,
+  27
+ ],
+ "F-new-mechanics": [
+  168,
+  27
+ ]
+}

@@ -1,0 +1,601 @@
+{
+ "E": {
+  "adherence": {
+   "agreement": 0.465,
+   "astra": 0.4975,
+   "astra_ci": [
+    0.425,
+    0.5725
+   ],
+   "astra_counts": {
+    "alt_first": 0.47,
+    "alt_second": 0.525,
+    "flip": 10,
+    "stable": [
+     30,
+     30,
+     23
+    ],
+    "tie_switch": 7
+   },
+   "difference": -0.024999999999999967,
+   "difference_ci": [
+    -0.10000000000000003,
+    0.05499999999999994
+   ],
+   "gemini": 0.5225,
+   "gemini_ci": [
+    0.4775,
+    0.565
+   ],
+   "gemini_counts": {
+    "alt_first": 0.545,
+    "alt_second": 0.5,
+    "flip": 17,
+    "stable": [
+     11,
+     7,
+     40
+    ],
+    "tie_switch": 25
+   },
+   "kappa": 0.22059948282769423,
+   "n": 100
+  },
+  "realism": {
+   "agreement": 0.52,
+   "astra": 0.52,
+   "astra_ci": [
+    0.4575,
+    0.5825
+   ],
+   "astra_counts": {
+    "alt_first": 0.48,
+    "alt_second": 0.56,
+    "flip": 8,
+    "stable": [
+     22,
+     19,
+     43
+    ],
+    "tie_switch": 8
+   },
+   "difference": 0.0025000000000000577,
+   "difference_ci": [
+    -0.06999999999999995,
+    0.07500000000000007
+   ],
+   "gemini": 0.5175,
+   "gemini_ci": [
+    0.475,
+    0.56
+   ],
+   "gemini_counts": {
+    "alt_first": 0.535,
+    "alt_second": 0.5,
+    "flip": 16,
+    "stable": [
+     10,
+     7,
+     40
+    ],
+    "tie_switch": 27
+   },
+   "kappa": 0.2315389233540124,
+   "n": 100
+  },
+  "use": {
+   "agreement": 0.46,
+   "astra": 0.495,
+   "astra_ci": [
+    0.4225,
+    0.57
+   ],
+   "astra_counts": {
+    "alt_first": 0.465,
+    "alt_second": 0.525,
+    "flip": 11,
+    "stable": [
+     30,
+     30,
+     23
+    ],
+    "tie_switch": 6
+   },
+   "difference": -0.02749999999999997,
+   "difference_ci": [
+    -0.10250000000000004,
+    0.050000000000000044
+   ],
+   "families": {
+    "effects": [
+     0.5875,
+     0.6,
+     0.6375
+    ],
+    "geometry": [
+     0.4125,
+     0.475,
+     0.375
+    ],
+    "insert": [
+     0.55,
+     0.6125,
+     0.6375
+    ],
+    "light_material": [
+     0.425,
+     0.4875,
+     0.5
+    ],
+    "remove": [
+     0.5,
+     0.4375,
+     0.6125
+    ]
+   },
+   "gemini": 0.5225,
+   "gemini_ci": [
+    0.4775,
+    0.565
+   ],
+   "gemini_counts": {
+    "alt_first": 0.545,
+    "alt_second": 0.5,
+    "flip": 17,
+    "stable": [
+     11,
+     7,
+     40
+    ],
+    "tie_switch": 25
+   },
+   "gemini_sheet_vs_video": {
+    "agreement": 0.435,
+    "ci": [
+     -0.10249999999999998,
+     0.04249999999999998
+    ],
+    "sheet_minus_video": -0.030000000000000027
+   },
+   "kappa": 0.2150877575493296,
+   "n": 100
+  }
+ },
+ "F": {
+  "adherence": {
+   "agreement": 0.59,
+   "astra": 0.6816666666666666,
+   "astra_ci": [
+    0.615,
+    0.745
+   ],
+   "astra_counts": {
+    "alt_first": 0.6966666666666667,
+    "alt_second": 0.6666666666666666,
+    "flip": 23,
+    "stable": [
+     88,
+     34,
+     2
+    ],
+    "tie_switch": 3
+   },
+   "difference": 0.1316666666666666,
+   "difference_ci": [
+    0.06333333333333324,
+    0.19999999999999996
+   ],
+   "gemini": 0.55,
+   "gemini_ci": [
+    0.4866666666666667,
+    0.61
+   ],
+   "gemini_counts": {
+    "alt_first": 0.5866666666666667,
+    "alt_second": 0.5133333333333333,
+    "flip": 30,
+    "stable": [
+     53,
+     37,
+     6
+    ],
+    "tie_switch": 24
+   },
+   "kappa": 0.2535954851629346,
+   "n": 150
+  },
+  "realism": {
+   "agreement": 0.6466666666666666,
+   "astra": 0.6,
+   "astra_ci": [
+    0.5333333333333333,
+    0.67
+   ],
+   "astra_counts": {
+    "alt_first": 0.6266666666666667,
+    "alt_second": 0.5733333333333334,
+    "flip": 30,
+    "stable": [
+     75,
+     45,
+     0
+    ],
+    "tie_switch": 0
+   },
+   "difference": 0.07833333333333337,
+   "difference_ci": [
+    0.00666666666666671,
+    0.15166666666666673
+   ],
+   "gemini": 0.5216666666666666,
+   "gemini_ci": [
+    0.45666666666666667,
+    0.585
+   ],
+   "gemini_counts": {
+    "alt_first": 0.59,
+    "alt_second": 0.4533333333333333,
+    "flip": 36,
+    "stable": [
+     55,
+     48,
+     0
+    ],
+    "tie_switch": 11
+   },
+   "kappa": 0.3125810635538261,
+   "n": 150
+  },
+  "use": {
+   "agreement": 0.63,
+   "astra": 0.6966666666666667,
+   "astra_ci": [
+    0.63,
+    0.76
+   ],
+   "astra_counts": {
+    "alt_first": 0.72,
+    "alt_second": 0.6733333333333333,
+    "flip": 29,
+    "stable": [
+     90,
+     31,
+     0
+    ],
+    "tie_switch": 0
+   },
+   "difference": 0.15666666666666662,
+   "difference_ci": [
+    0.08333333333333337,
+    0.22999999999999998
+   ],
+   "failure_adjusted": {
+    "astra": 0.6692037037037037,
+    "astra_ci": [
+     0.6097777777777779,
+     0.7260555555555556
+    ],
+    "difference": 0.14120370370370372,
+    "difference_ci": [
+     0.07514814814814796,
+     0.20761111111111108
+    ],
+    "gemini": 0.528,
+    "gemini_ci": [
+     0.4701018518518518,
+     0.5848518518518518
+    ]
+   },
+   "families": {
+    "agents_life": [
+     0.65,
+     0.6083333333333333,
+     0.6333333333333333
+    ],
+    "flexible": [
+     0.7666666666666667,
+     0.5916666666666667,
+     0.48333333333333334
+    ],
+    "light_material": [
+     0.6666666666666666,
+     0.4666666666666667,
+     0.55
+    ],
+    "matter": [
+     0.7,
+     0.5333333333333333,
+     0.55
+    ],
+    "mechanics": [
+     0.7,
+     0.5,
+     0.7416666666666667
+    ]
+   },
+   "gemini": 0.54,
+   "gemini_ci": [
+    0.475,
+    0.6033333333333334
+   ],
+   "gemini_counts": {
+    "alt_first": 0.61,
+    "alt_second": 0.47,
+    "flip": 42,
+    "stable": [
+     58,
+     46,
+     0
+    ],
+    "tie_switch": 4
+   },
+   "gemini_sheet_vs_video": {
+    "agreement": 0.6466666666666666,
+    "ci": [
+     -0.1233333333333334,
+     0.021666666666666612
+    ],
+    "sheet_minus_video": -0.05166666666666664
+   },
+   "kappa": 0.24633351439435092,
+   "n": 150
+  }
+ },
+ "development": {
+  "adherence": {
+   "agreement": 0.88,
+   "astra": 0.52,
+   "astra_ci": [
+    0.5,
+    0.55
+   ],
+   "astra_counts": {
+    "alt_first": 0.52,
+    "alt_second": 0.52,
+    "flip": 0,
+    "stable": [
+     2,
+     0,
+     48
+    ],
+    "tie_switch": 0
+   },
+   "difference": 0.010000000000000009,
+   "difference_ci": [
+    -0.020000000000000018,
+    0.040000000000000036
+   ],
+   "gemini": 0.51,
+   "gemini_ci": [
+    0.47,
+    0.55
+   ],
+   "gemini_counts": {
+    "alt_first": 0.52,
+    "alt_second": 0.5,
+    "flip": 2,
+    "stable": [
+     2,
+     1,
+     39
+    ],
+    "tie_switch": 6
+   },
+   "kappa": 0.3684210526315788,
+   "n": 50
+  },
+  "realism": {
+   "agreement": 0.51,
+   "astra": 0.545,
+   "astra_ci": [
+    0.45,
+    0.635
+   ],
+   "astra_counts": {
+    "alt_first": 0.48,
+    "alt_second": 0.61,
+    "flip": 3,
+    "stable": [
+     11,
+     9,
+     14
+    ],
+    "tie_switch": 13
+   },
+   "difference": 0.050000000000000044,
+   "difference_ci": [
+    -0.04999999999999999,
+    0.14500000000000002
+   ],
+   "gemini": 0.495,
+   "gemini_ci": [
+    0.44,
+    0.55
+   ],
+   "gemini_counts": {
+    "alt_first": 0.52,
+    "alt_second": 0.47,
+    "flip": 4,
+    "stable": [
+     4,
+     2,
+     31
+    ],
+    "tie_switch": 9
+   },
+   "kappa": 0.21449182430266114,
+   "n": 50
+  },
+  "use": {
+   "agreement": 0.54,
+   "astra": 0.54,
+   "astra_ci": [
+    0.445,
+    0.63
+   ],
+   "astra_counts": {
+    "alt_first": 0.48,
+    "alt_second": 0.6,
+    "flip": 3,
+    "stable": [
+     11,
+     9,
+     17
+    ],
+    "tie_switch": 10
+   },
+   "difference": 0.040000000000000036,
+   "difference_ci": [
+    -0.05500000000000005,
+    0.13
+   ],
+   "gemini": 0.5,
+   "gemini_ci": [
+    0.445,
+    0.555
+   ],
+   "gemini_counts": {
+    "alt_first": 0.53,
+    "alt_second": 0.47,
+    "flip": 4,
+    "stable": [
+     4,
+     2,
+     32
+    ],
+    "tie_switch": 8
+   },
+   "kappa": 0.23941798941798947,
+   "n": 50
+  }
+ },
+ "transfer": {
+  "adherence": {
+   "agreement": 0.83,
+   "astra": 0.4725,
+   "astra_ci": [
+    0.445,
+    0.5
+   ],
+   "astra_counts": {
+    "alt_first": 0.47,
+    "alt_second": 0.475,
+    "flip": 1,
+    "stable": [
+     1,
+     6,
+     87
+    ],
+    "tie_switch": 5
+   },
+   "difference": -0.025000000000000022,
+   "difference_ci": [
+    -0.062499999999999944,
+    0.012499999999999956
+   ],
+   "gemini": 0.4975,
+   "gemini_ci": [
+    0.4625,
+    0.5325
+   ],
+   "gemini_counts": {
+    "alt_first": 0.5,
+    "alt_second": 0.495,
+    "flip": 0,
+    "stable": [
+     4,
+     6,
+     79
+    ],
+    "tie_switch": 11
+   },
+   "kappa": 0.27797833935018046,
+   "n": 100
+  },
+  "realism": {
+   "agreement": 0.455,
+   "astra": 0.5675,
+   "astra_ci": [
+    0.495,
+    0.64
+   ],
+   "astra_counts": {
+    "alt_first": 0.51,
+    "alt_second": 0.625,
+    "flip": 9,
+    "stable": [
+     30,
+     25,
+     17
+    ],
+    "tie_switch": 19
+   },
+   "difference": 0.05500000000000005,
+   "difference_ci": [
+    -0.020000000000000018,
+    0.13
+   ],
+   "gemini": 0.5125,
+   "gemini_ci": [
+    0.46,
+    0.56
+   ],
+   "gemini_counts": {
+    "alt_first": 0.475,
+    "alt_second": 0.55,
+    "flip": 6,
+    "stable": [
+     9,
+     12,
+     52
+    ],
+    "tie_switch": 21
+   },
+   "kappa": 0.21568627450980396,
+   "n": 100
+  },
+  "use": {
+   "agreement": 0.475,
+   "astra": 0.5625,
+   "astra_ci": [
+    0.4925,
+    0.6325
+   ],
+   "astra_counts": {
+    "alt_first": 0.515,
+    "alt_second": 0.61,
+    "flip": 10,
+    "stable": [
+     27,
+     24,
+     18
+    ],
+    "tie_switch": 21
+   },
+   "difference": 0.04500000000000004,
+   "difference_ci": [
+    -0.02750000000000008,
+    0.12
+   ],
+   "gemini": 0.5175,
+   "gemini_ci": [
+    0.465,
+    0.5675
+   ],
+   "gemini_counts": {
+    "alt_first": 0.48,
+    "alt_second": 0.555,
+    "flip": 6,
+    "stable": [
+     10,
+     12,
+     51
+    ],
+    "tie_switch": 21
+   },
+   "kappa": 0.23346473937801135,
+   "n": 100
+  }
+ }
+}
