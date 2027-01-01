@@ -2,7 +2,7 @@
 
 **Do Coding Agents Need Blender for Video Generation?**
 
-[Paper (PDF)](https://no-blender-bench.code-vision-model.com/paper.pdf?v=50) · [Watch the film](https://no-blender-bench.code-vision-model.com/film-pure-01.mp4) · [Compare videos](https://no-blender-bench.code-vision-model.com/) · [Data dictionary](DATA_MANIFEST.md)
+[Paper (PDF)](https://no-blender-bench.com/paper.pdf?v=50) · [Watch the film](https://no-blender-bench.com/film-pure-01.mp4) · [Compare videos](https://no-blender-bench.com/) · [Data dictionary](DATA_MANIFEST.md)
 
 [![Video Generation without Blender. Mean time for Pure Code, CodeRender and Blender Cycles on 828 matched prompts.](paper/teaser.png)](paper/overview.pdf)
 

@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
 MANIFEST = "cda0121d6f8a6919c3c065ed7b135f2d52da9f90d94c1829c59be838638b0bf9"
-AGENT = "NoBlenderBench/2.1 (research replication; https://no-blender-bench.code-vision-model.com/)"
+AGENT = "NoBlenderBench/2.1 (research replication; https://no-blender-bench.com/)"
 FIELDS = ["task", "source", "input", "file", "sha256", "clip_sha256", "clip_checks", "detail",
           "credit", "revision", "recorded_license", "terms", "file_url"]
 

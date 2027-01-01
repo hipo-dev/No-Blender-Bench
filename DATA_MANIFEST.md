@@ -6,7 +6,7 @@ Sara Ji led the experiment, orchestration, evaluation and analysis. The [extensi
 
 ## Original benchmark
 
-Version **v2.0.0** preserves the three v1.0.0 measurements below. The [project page](https://no-blender-bench.code-vision-model.com/#data) serves the same files. Counts exclude header rows. The measurements and model judgments are frozen. There are no human ratings. Verify the files with `shasum -a 256 -c SHA256SUMS` or `sha256sum -c SHA256SUMS`.
+Version **v2.0.0** preserves the three v1.0.0 measurements below. The [project page](https://no-blender-bench.com/#data) serves the same files. Counts exclude header rows. The measurements and model judgments are frozen. There are no human ratings. Verify the files with `shasum -a 256 -c SHA256SUMS` or `sha256sum -c SHA256SUMS`.
 
 ## Previous paper and Figure 1
 
