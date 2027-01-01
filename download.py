@@ -7,7 +7,7 @@ import urllib.request
 from pathlib import Path
 from evaluate import ROOT, require, rows
 
-URL = "https://github.com/hipo-dev/no-blender-bench-data/releases/download/v2.0.0/"
+URL = "https://github.com/hipo-dev/No-Blender-Bench/releases/download/v2.0.0/"
 
 
 def check(path, record):

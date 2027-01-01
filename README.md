@@ -21,7 +21,19 @@ python3 bench.py scores
 
 ## Benchmark release v2.0.0
 
-[Download the frozen data core](https://github.com/hipo-dev/no-blender-bench-data/releases/download/v2.0.0/nbb-core-v2.0.0.zip) · [Video archives](https://github.com/hipo-dev/no-blender-bench-data/releases/tag/v2.0.0) · [Evaluation protocol](PROTOCOL.md) · [Rights and exclusions](NOTICE.md)
+[Quick start with CLI](https://github.com/hipo-dev/No-Blender-Bench/releases/download/v2.0.0/nbb-quickstart-1.0.0.zip) · [Ten Parquet tables](https://github.com/hipo-dev/No-Blender-Bench/releases/download/v2.0.0/nbb-parquet-v2.0.0.zip)
+
+To use Hugging Face Datasets locally, extract the Parquet archive, install `datasets` and run this inside the extracted folder.
+
+```python
+from datasets import load_dataset
+tasks = load_dataset("parquet", data_files={"test": "data/tasks.parquet"}, split="test")
+assert len(tasks) == 3000
+```
+
+The split name loads the whole table. It includes development examples and repeated scene designs. For held-out results, use the protocol below.
+
+[Download the frozen data core](https://github.com/hipo-dev/No-Blender-Bench/releases/download/v2.0.0/nbb-core-v2.0.0.zip) · [Video archives](https://github.com/hipo-dev/No-Blender-Bench/releases/tag/v2.0.0) · [Evaluation protocol](PROTOCOL.md) · [Rights and exclusions](NOTICE.md)
 
 | Track | Conditions | Released material |
 |---|---:|---|
@@ -44,7 +56,7 @@ python3 statistics_check.py
 The current checkout also includes the quick-start tools. The videos are separate release assets, totaling 6.83 GB. To watch the steam train pair, download just the first generation shard. The [video index](videos.csv) maps every output to its archive and SHA-256.
 
 ```sh
-curl -fL -o F-01.zip https://github.com/hipo-dev/no-blender-bench-data/releases/download/v2.0.0/F-01.zip
+curl -fL -o F-01.zip https://github.com/hipo-dev/No-Blender-Bench/releases/download/v2.0.0/F-01.zip
 python3 verify.py F-01.zip
 unzip F-01.zip 'F043-*.mp4'
 ```
@@ -108,4 +120,4 @@ Astra wrote both generation programs and also served as one judge. Gemini review
 
 ## Version history
 
-v2.0.0 adds the condition index, synthetic videos, source references, programs, implementation and evaluation tools. [v1.0.0](https://github.com/hipo-dev/no-blender-bench-data/releases/tag/v1.0.0) remains available. Its three result tables are byte-identical. No new license is granted.
+v2.0.0 adds the condition index, synthetic videos, source references, programs, implementation and evaluation tools. [v1.0.0](https://github.com/hipo-dev/No-Blender-Bench/releases/tag/v1.0.0) remains available. Its three result tables are byte-identical. No new license is granted.
