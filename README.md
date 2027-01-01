@@ -2,13 +2,25 @@
 
 **Do Coding Agents Need Blender for Video Generation?**
 
-[Paper (PDF)](https://no-blender-bench.code-vision-model.com/paper.pdf?v=49) · [Watch the film](https://no-blender-bench.code-vision-model.com/film-hybrid-02.mp4) · [Compare videos](https://no-blender-bench.code-vision-model.com/) · [Data dictionary](DATA_MANIFEST.md)
+[Paper (PDF)](https://no-blender-bench.code-vision-model.com/paper.pdf?v=50) · [Watch the film](https://no-blender-bench.code-vision-model.com/film-pure-01.mp4) · [Compare videos](https://no-blender-bench.code-vision-model.com/) · [Data dictionary](DATA_MANIFEST.md)
 
-[![Video Generation without Blender. CodeRender averaged 94.8 seconds and Blender Cycles averaged 277.8 seconds on 902 matched prompts.](paper/teaser.png)](paper/overview.pdf)
+[![Video Generation without Blender. Mean time for Pure Code, CodeRender and Blender Cycles on 828 matched prompts.](paper/teaser.png)](paper/overview.pdf)
 
-CodeRender produced playable videos for **941/1,000 prompts**. Blender Cycles succeeded on 957. Each tile shows a CodeRender frame or a failed attempt (×). We enlarged five examples after generation. [Full-size figure](paper/overview.pdf) · [Preprint in this repository](paper/paper.pdf)
+A coding agent wrote programs using only Python and NumPy to compute pixels. **915 of 1,000 programs produced playable videos** without a graphics engine. Each tile shows one Pure Code attempt. A cross marks a failure. [Full-size figure](paper/overview.pdf) · [Preprint](paper/paper.pdf)
 
-How much time does a coding agent save by working without Blender? On 902 prompts where both programs produced playable videos, Blender Cycles took **20.06×** as long to execute. Including the time the agent spent writing each program reduced the ratio to **2.93×**. For edits to real footage, the mean difference was less than a second.
+## Pure Code · v2.1.0
+
+[Experiment and scoring](pure-code/README.md) · [Programs and results](https://github.com/hipo-dev/No-Blender-Bench/releases/download/v2.1.0/pure-core-v2.1.0.zip) · [Video downloads](https://github.com/hipo-dev/No-Blender-Bench/releases/tag/v2.1.0) · [Model ratings](pure-code/reviews.csv)
+
+| Workflow | Playable out of 1,000 | Mean time on 828 shared successes | Estimated USD per delivery |
+|---|---:|---:|---:|
+| Pure Code | 915 | 142.2 s | 0.249 |
+| CodeRender Trace v16 | 941 | 94.8 s | 0.204 |
+| Blender Cycles | 957 | 278.6 s | 0.341 |
+
+Time includes writing and execution. Costs include failed attempts. On 133 prompts with all three outputs in the frozen review panel, the model gave Pure Code a use preference score of 41.7% against Trace and 58.6% against Cycles. The generator also served as judge. Run `python3 pure-code/check.py` with NumPy installed to reproduce these comparisons.
+
+The extension reuses the original generation prompts. The two-workflow results below retain their own denominators, including the 902 prompts with both Trace and Cycles outputs.
 
 ## Quick start
 
@@ -138,5 +150,7 @@ print(f'Estimated saving per playable file: {1 - cost("v16") / cost("blender"):.
 Astra wrote both generation programs and also served as one judge. Gemini reviewed the same anonymized frame sheets. On 150 text prompts the Code scores for intended use were 69.7% with Astra and 54.0% with Gemini. Ties receive half credit. These scores describe model choices. Human preferences and visual equivalence remain untested.
 
 ## Version history
+
+[v2.1.0](https://github.com/hipo-dev/No-Blender-Bench/releases/tag/v2.1.0) adds Pure Code, its checker audit and the updated preprint. The [previous preprint](https://github.com/hipo-dev/No-Blender-Bench/tree/nbb-preprint-v1.1.0/paper) and [v2.0.0 benchmark](https://github.com/hipo-dev/No-Blender-Bench/releases/tag/v2.0.0) remain available.
 
 v2.0.0 adds the condition index, synthetic videos, source references, programs, implementation and evaluation tools. [v1.0.0](https://github.com/hipo-dev/No-Blender-Bench/releases/tag/v1.0.0) remains available. Its three result tables are byte-identical. No new license is granted.
