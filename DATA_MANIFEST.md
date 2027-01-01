@@ -56,3 +56,7 @@ The root contains the core package. Release assets contain the video ZIPs. Every
 For S, yaw and light are rotation parameters in degrees. Span multiplies the camera span. Seed is the recorded scene seed. geometry_sha256 identifies the ordered frame manifest for the final measured pair. These settings require the original geometry to render. The S renderer and full scene assets are excluded. The transfer set has only evaluation records in this release.
 
 The main measurement ledger covers 5,851 playable outputs and 149 failed attempts. All delivered F and S videos are included. None of the 1,953 delivered E videos or their input footage is distributed here. The fixed-scene sample contains repeated measurements on the same designs. Cluster by design for uncertainty estimates.
+
+## Companion tools v1.0.0
+
+The main checkout adds bench.py, GUIDE.md, SOURCES.md and source_index.csv to the frozen core. Run bench.py check to verify the checkout. The source index has 1,000 rows joined by task with sources.csv. Additional tools and the Pulse film link leave v2.0.0 program bytes, videos, measurements, decisions and task IDs unchanged.

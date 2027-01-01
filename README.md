@@ -2,13 +2,26 @@
 
 **Do Coding Agents Need Blender for Video Generation?**
 
-[Paper (PDF)](https://no-blender-bench.code-vision-model.com/paper.pdf) · [Watch the film](https://no-blender-bench.code-vision-model.com/film-code-17.mp4) · [Compare videos](https://no-blender-bench.code-vision-model.com/) · [Data dictionary](DATA_MANIFEST.md)
+[Paper (PDF)](https://no-blender-bench.code-vision-model.com/paper.pdf) · [Watch the film](https://no-blender-bench.code-vision-model.com/film-hybrid-02.mp4) · [Compare videos](https://no-blender-bench.code-vision-model.com/) · [Data dictionary](DATA_MANIFEST.md)
 
 How much time does a coding agent save by working without Blender? On 902 prompts where both programs produced playable videos, Blender Cycles took **20.06×** as long to execute. Including the time the agent spent writing each program reduced the ratio to **2.93×**. For edits to real footage, the mean difference was less than a second.
 
+## Quick start
+
+Use Python 3.11 or newer in a checkout of this repository. The first three commands require no models, API keys or packages.
+
+```sh
+python3 bench.py check
+python3 bench.py inputs sample --sample
+python3 bench.py result F043
+python3 bench.py scores
+```
+
+[Run your own comparison](GUIDE.md) · [Sources and example credits](SOURCES.md) · [Verify the archive](DATA_MANIFEST.md)
+
 ## Benchmark release v2.0.0
 
-[Download the core package](https://github.com/hipo-dev/no-blender-bench-data/releases/download/v2.0.0/nbb-core-v2.0.0.zip) · [Video archives](https://github.com/hipo-dev/no-blender-bench-data/releases/tag/v2.0.0) · [Evaluation protocol](PROTOCOL.md) · [Rights and exclusions](NOTICE.md)
+[Download the frozen data core](https://github.com/hipo-dev/no-blender-bench-data/releases/download/v2.0.0/nbb-core-v2.0.0.zip) · [Video archives](https://github.com/hipo-dev/no-blender-bench-data/releases/tag/v2.0.0) · [Evaluation protocol](PROTOCOL.md) · [Rights and exclusions](NOTICE.md)
 
 | Track | Conditions | Released material |
 |---|---:|---|
@@ -20,7 +33,7 @@ The 3,000 rows in [tasks.csv](tasks.csv) describe conditions. Both workflows del
 
 ### Start with one pair
 
-After extracting the core ZIP, run these commands from its root with Python 3.11 or later. The checks and statistics use only the standard library.
+After extracting the frozen core ZIP, run these commands from its root with Python 3.11 or later. The checks and statistics use only the standard library.
 
 ```sh
 python3 verify.py
@@ -28,7 +41,7 @@ python3 evaluate.py
 python3 statistics_check.py
 ```
 
-The videos are separate release assets, totaling 6.83 GB. To watch the steam train pair, download just the first generation shard. The [video index](videos.csv) maps every output to its archive and SHA-256.
+The current checkout also includes the quick-start tools. The videos are separate release assets, totaling 6.83 GB. To watch the steam train pair, download just the first generation shard. The [video index](videos.csv) maps every output to its archive and SHA-256.
 
 ```sh
 curl -fL -o F-01.zip https://github.com/hipo-dev/no-blender-bench-data/releases/download/v2.0.0/F-01.zip
